@@ -1,584 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Syazwi Portfolio</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="icon" type="image/x-icon" href="favicon-32x32.png">
-
-    <style>
-        .fade-up {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.6s ease;
-        }
-
-        .fade-right {
-            opacity: 0;
-            transform: translateX(-20px);
-            transition: all 0.6s ease;
-        }
-
-        .active {
-            opacity: 1;
-            transform: translate(0);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mohammad Syazwi Mohd Saufi — final-year Computer Science student at UiTM. Portfolio of software engineering, applied AI, data analytics and electricity demand forecasting projects.">
+<meta name="theme-color" content="#102c3c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohammad Syazwi | Software, Data & AI">
+<meta property="og:description" content="Explore my software engineering experience, applied machine learning research and selected projects.">
+<meta property="og:url" content="https://syazawie.github.io/MyPortfolio/">
+<link rel="canonical" href="https://syazawie.github.io/MyPortfolio/">
+<link rel="icon" href="favicon-32x32.png" type="image/png">
+<title>Mohammad Syazwi | Software, Data &amp; AI</title>
+<style>
+:root{color-scheme:light;--ink:#142d3b;--muted:#485e6c;--line:#dbe4e7;--paper:#fff;--bg:#f5f8f8;--accent:#08756c;--deep:#102c3c;--soft:#e8f5f2;--radius:18px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:3px solid #b65b00;outline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.18;letter-spacing:-.035em}
+h1{font-size:clamp(2.65rem,6.7vw,5.2rem);font-weight:800;max-width:13ch}
+h2{font-size:clamp(1.9rem,4vw,2.85rem);font-weight:750}
+h3{font-size:1.27rem;font-weight:700;letter-spacing:-.02em}
+p+ p{margin-top:.65rem}
+.wrap{width:min(1140px,calc(100% - 2.5rem));margin-inline:auto}
+.skip{position:absolute;top:-10rem;left:1rem;background:white;padding:1rem;z-index:100}.skip:focus{top:1rem}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+.brand{text-decoration:none;color:var(--ink);font-weight:800;display:flex;align-items:center;gap:.65rem;letter-spacing:-.035em}
+.mark{display:grid;place-items:center;background:var(--deep);color:white;border-radius:10px;width:38px;height:38px;font-size:.8rem;letter-spacing:0}
+nav{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:650}nav a:hover{color:var(--accent);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:9px;padding:.72rem 1.15rem;min-height:44px;background:var(--accent);color:white;font-weight:700;text-decoration:none;border:1px solid var(--accent);line-height:1.3}
+.btn:hover{background:#065e57;color:white}.btn.secondary{background:white;color:var(--ink);border-color:var(--line)}.btn.secondary:hover{background:var(--soft)}.btn.small{padding:.55rem .9rem;font-size:.86rem}
+.hero{padding:clamp(3.6rem,8vw,6.5rem) 0;background:linear-gradient(130deg,#f5f8f8 40%,#e3f2ef 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+.kicker{font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.hero h1 span{color:var(--accent)}
+.hero .intro{font-size:clamp(1.05rem,2vw,1.3rem);max-width:55ch;margin:1.2rem 0;color:var(--muted)}
+.actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.6rem}
+.availability{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--muted);margin-top:1.4rem}.dot{height:9px;width:9px;border-radius:50%;background:var(--accent)}
+.hero-panel{background:var(--deep);color:white;border-radius:24px;padding:clamp(1.35rem,4vw,2.2rem);box-shadow:0 24px 60px #102c3c16}
+.hero-panel .kicker{color:#8edbd0}.hero-panel h2{font-size:1.45rem;letter-spacing:-.025em}.hero-panel p{color:#d0e0e6}.hero-panel a{color:#9be2d8}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#42606d;border:1px solid #42606d;border-radius:12px;overflow:hidden;margin:1.4rem 0}
+.metric{padding:1rem;background:#173746}.metric strong{display:block;font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;letter-spacing:-.04em;color:#fff}.metric span{font-size:.78rem;color:#c9dce3}
+section{padding:clamp(3rem,6vw,5rem) 0}section+section{border-top:1px solid var(--line)}
+.section-head{margin-bottom:1.8rem;max-width:70ch}.section-head>p:last-child{color:var(--muted);margin-top:.65rem}
+.white{background:var(--paper)}
+.grid2,.grid3{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel,.project,.skill-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.15rem,3vw,1.65rem)}
+.panel p,.project p,.skill-card p{color:var(--muted)}
+.panel h3,.project h3{margin-bottom:.7rem}
+.panel .kicker,.project .kicker{color:var(--accent)}
+.feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.5rem;align-items:start;padding:clamp(1.2rem,3vw,2rem)}
+.feature+.feature{margin-top:1rem}.feature .summary{margin:.75rem 0}
+.feature ul:not(.tags),.experience ul{margin:.7rem 0;padding-left:1.15rem;color:var(--muted)}
+.feature li+li,.experience li+li{margin-top:.3rem}
+.feature-aside{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1rem}.feature-aside h3{font-size:1rem;letter-spacing:0}.feature-aside p{font-size:.9rem}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.8rem 0}.stat{background:white;border:1px solid var(--line);border-radius:8px;padding:.7rem}.stat strong{display:block;font-size:1.35rem;line-height:1.25;color:var(--accent)}.stat span{font-size:.75rem;color:var(--muted)}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:1rem 0 0}.tags li{margin:0;padding:.22rem .63rem;border:1px solid #d4e8e3;background:var(--soft);color:#185b55;border-radius:999px;font-size:.76rem;font-weight:650}
+.project{display:flex;flex-direction:column;gap:.1rem}.project .role{font-size:.87rem;font-weight:600;margin-top:.7rem}.project .tags{margin-bottom:.75rem}.inline-link{display:inline-block;font-weight:700;font-size:.87rem;margin-top:auto}
+.timeline{display:grid;gap:1rem}.experience{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:1.4rem}.meta{font-size:.88rem;color:var(--muted);font-weight:600}.experience h3{margin:.3rem 0}.experience .meta+.meta{margin-top:.2rem}
+.skill-card h3{margin-bottom:.65rem}.skill-card .tags{margin:0}
+.education .meta{margin:.45rem 0}.education strong{color:var(--accent)}
+.contact{background:var(--deep);color:white}.contact .kicker{color:#8edbd0}.contact .section-head>p:last-child{color:#d0e0e6}.contact .btn.secondary{background:transparent;color:white;border-color:#91a9b2}.contact .btn.secondary:hover{background:#244958}
+footer{background:#0b2330;color:#c9dce3;font-size:.85rem;padding:1.3rem 0}footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}footer a{color:#a0e0d8}
+@media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid,.feature{grid-template-columns:1fr}.hero h1{max-width:17ch}.hero-panel{max-width:640px}.nav{padding:.8rem 0;gap:.7rem}nav{gap:.9rem}html{scroll-padding-top:8rem}}
+@media(max-width:560px){.wrap{width:calc(100% - 2rem)}header{position:static}html{scroll-padding-top:1rem}.nav{display:block}.brand{margin-bottom:.8rem}nav{gap:.55rem 1rem}nav .btn{font-size:.82rem;min-height:40px}.grid2,.grid3,.experience{grid-template-columns:1fr}.experience{gap:.6rem}.hero{padding:2.75rem 0}.hero h1{font-size:2.8rem}.actions .btn{flex:1 1 auto}.metric{padding:.8rem}.panel,.project{padding:1.15rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,footer,.actions,.contact,.skip{display:none}body,.hero,.white{background:white}section,.hero{padding:1rem 0}.hero-panel{background:white;color:var(--ink);box-shadow:none;border:1px solid var(--line)}.hero-panel p,.hero-panel .kicker,.hero-panel a{color:var(--ink)}.metric{background:white}.metric strong,.metric span{color:var(--ink)}.panel,.project{break-inside:avoid}.wrap{width:100%}}
+</style>
 </head>
-<body class="bg-neutral-100 text-neutral-800 font-[Poppins]">
-
-    <!-- Navigation Bar -->
-    <header class="fixed top-0 left-0 w-full z-50">
-        <!-- Gradient border effect -->
-        <div class="h-1 w-full bg-gradient-to-r from-blue-500 to-indigo-600 animate-gradient-x"></div>
-        
-        <div class="bg-white">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
-                <!-- Logo with icon -->
-                <a href="#home" class="flex items-center text-xl md:text-2xl font-bold text-neutral-800">
-                    <i class="fas fa-code text-blue-600 mr-2"></i>
-                    <span>SyazAwie</span>
-                </a>
-                
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:block">
-                    <ul class="flex space-x-4 lg:space-x-8">
-                        <li>
-                            <a href="#home" class="relative group text-neutral-700 hover:text-blue-600 transition-colors text-sm lg:text-base">
-                                Home
-                                <div class="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#about" class="relative group text-neutral-700 hover:text-blue-600 transition-colors text-sm lg:text-base">
-                                About
-                                <div class="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#projects" class="relative group text-neutral-700 hover:text-blue-600 transition-colors text-sm lg:text-base">
-                                Projects
-                                <div class="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#skills" class="relative group text-neutral-700 hover:text-blue-600 transition-colors text-sm lg:text-base">
-                                Skills
-                                <div class="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#contact" class="px-3 py-1 lg:px-4 lg:py-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-full hover:shadow-lg transition-all text-sm lg:text-base">
-                                Contact
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-                
-                <!-- Mobile menu button -->
-                <button id="mobile-menu-button" class="md:hidden text-neutral-700 hover:text-blue-600 focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-            </div>
-            
-            <!-- Mobile Navigation -->
-            <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
-                <div class="max-w-6xl mx-auto px-4 py-2">
-                    <ul class="flex flex-col space-y-3 py-2">
-                        <li>
-                            <a href="#home" class="block py-2 text-neutral-700 hover:text-blue-600 transition-colors">
-                                Home
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#about" class="block py-2 text-neutral-700 hover:text-blue-600 transition-colors">
-                                About
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#projects" class="block py-2 text-neutral-700 hover:text-blue-600 transition-colors">
-                                Projects
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#skills" class="block py-2 text-neutral-700 hover:text-blue-600 transition-colors">
-                                Skills
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#contact" class="block px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-full hover:shadow-lg transition-all text-center">
-                                Contact
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    
-        <style>
-            .animate-gradient-x {
-                background-size: 200% 200%;
-                animation: gradient-x 3s ease infinite;
-            }
-            @keyframes gradient-x {
-                0% { background-position: 0% 50%; }
-                50% { background-position: 100% 50%; }
-                100% { background-position: 0% 50%; }
-            }
-        </style>
-    </header>
-    
-    <script>
-        // Mobile menu toggle functionality
-        document.getElementById('mobile-menu-button').addEventListener('click', function() {
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenu.classList.toggle('hidden');
-        });
-    </script>
-
-    <!-- Hero Section -->
-    <section id="home" class="relative py-32 bg-gradient-to-br from-blue-50 to-white">
-        <div class="max-w-5xl mx-auto px-6 flex flex-col lg:flex-row items-center">
-            <!-- Left column - text -->
-            <div class="lg:w-1/2 text-center lg:text-left mb-12 lg:mb-0 fade-right">
-                <h1 class="text-4xl md:text-5xl font-bold text-neutral-800 mb-4">
-                    Transforming Ideas Into <span class="text-blue-600">Digital Reality</span>
-                </h1>
-                <p class="text-xl text-neutral-600 mb-8">
-                    Hi, I'm <strong>Syazwi</strong> – a Computer Science student specializing in Big Data, passionate about AI, game development, and web development. I love building intelligent systems and creating engaging digital experiences.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                    <a href="#contact" class="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all flex items-center justify-center">
-                        <i class="fas fa-comment-dots mr-2"></i> Let's Talk
-                    </a>
-                    <a href="#projects" class="px-8 py-3 bg-white text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-all flex items-center justify-center">
-                        <i class="fas fa-eye mr-2"></i> See My Work
-                    </a>
-                </div>
-            </div>
-            
-            <!-- Right column - visual element -->
-            <div class="lg:w-1/2 fade-up">
-                <div class="relative max-w-md mx-auto">
-                    <!-- Replace with your preferred visual (illustration, 3D model, etc.) -->
-                    <div class="bg-blue-100 rounded-2xl p-8 aspect-square flex items-center justify-center">
-                        <div class="text-center">
-                            <i class="fas fa-laptop-code text-8xl text-blue-600 mb-4"></i>
-                            <p class="text-blue-800 font-mono">AI | Games | Web</p>
-                        </div>
-                    </div>
-                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-indigo-100 rounded-2xl -z-10"></div>
-                    <div class="absolute -top-6 -right-6 w-24 h-24 bg-blue-100 rounded-full -z-10"></div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Floating skills tags -->
-        <div class="absolute bottom-8 left-0 right-0 flex justify-center gap-2 flex-wrap px-6">
-            <span class="px-3 py-1 bg-white text-blue-600 rounded-full text-sm shadow-sm">Python</span>
-            <span class="px-3 py-1 bg-white text-blue-600 rounded-full text-sm shadow-sm">AI/ML</span>
-            <span class="px-3 py-1 bg-white text-blue-600 rounded-full text-sm shadow-sm">Unity</span>
-            <span class="px-3 py-1 bg-white text-blue-600 rounded-full text-sm shadow-sm">Big Data</span>
-            <span class="px-3 py-1 bg-white text-blue-600 rounded-full text-sm shadow-sm">Web Dev</span>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-white">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold text-neutral-800 mb-6 fade-right">About Me</h2>
-            
-            <div class="grid md:grid-cols-3 gap-6 mb-8">
-                <!-- Education Card -->
-                <div class="fade-up bg-blue-50 p-6 rounded-xl border border-blue-100 hover:shadow-md transition-shadow">
-                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
-                        <i class="fas fa-graduation-cap text-blue-600 text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-blue-600 mb-2">Education</h3>
-                    <p class="text-neutral-600">
-                        <b>Computer Science</b> at UiTM<br>
-                        Specializing in <b>Big Data</b><br>
-                        Former Civil Engineer
-                    </p>
-                </div>
-                
-                <!-- Passion Card -->
-                <div class="fade-up bg-blue-50 p-6 rounded-xl border border-blue-100 hover:shadow-md transition-shadow">
-                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
-                        <i class="fas fa-heart text-blue-600 text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-blue-600 mb-2">Passions</h3>
-                    <p class="text-neutral-600">
-                        AI & Machine Learning<br>
-                        Game Development<br>
-                        Big Data
-                    </p>
-                </div>
-                
-                <!-- Projects Card -->
-                <div class="fade-up bg-blue-50 p-6 rounded-xl border border-blue-100 hover:shadow-md transition-shadow">
-                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
-                        <i class="fas fa-code-branch text-blue-600 text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-blue-600 mb-2">Current Work</h3>
-                    <p class="text-neutral-600">
-                        Sign Language AI<br>
-                        Gesture Calculator<br>
-                        Malay Traditional Food Website
-                    </p>
-                </div>
-            </div>
-            
-            <div class="max-w-2xl mx-auto fade-up">
-                <p class="text-lg text-neutral-600 mb-6">
-                    My unique journey from <b class="text-blue-600">Civil Engineering</b> to <b class="text-blue-600">Computer Science</b> gives me a distinctive perspective on problem-solving - combining structural thinking with computational creativity.
-                </p>
-                <div class="flex flex-wrap justify-center gap-4">
-                    <a href="resume.pdf" class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all">
-                        <i class="fas fa-download mr-2"></i> Download Resume
-                    </a>
-                    <a href="#projects" class="px-6 py-3 bg-white text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition-all">
-                        <i class="fas fa-laptop-code mr-2"></i> View Projects
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 bg-neutral-50">
-        <div class="max-w-5xl mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold text-neutral-800 mb-10 fade-right">Projects</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="project-card fade-up bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                    <h3 class="text-2xl font-semibold text-blue-600">🖐️ Hand Gesture Recognition AI</h3>
-                    <p class="text-neutral-600 mt-2">
-                        Developed a <b>real-time sign language recognition system</b> using <b>MediaPipe and OpenCV</b>. 
-                        Trained a <b>RandomForestClassifier</b> for accurate gesture classification.
-                    </p>
-                </div>
-    
-                <div class="project-card fade-up bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                    <h3 class="text-2xl font-semibold text-blue-600">🧮 Hand Gesture Math Calculator</h3>
-                    <p class="text-neutral-600 mt-2">
-                        Built an AI-driven <b>gesture-based calculator</b> that recognizes numbers and arithmetic operations 
-                        using <b>computer vision</b> techniques.
-                    </p>
-                </div>
-    
-                <div class="project-card fade-up bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                    <h3 class="text-2xl font-semibold text-blue-600">🎲 Custom D&D Game System</h3>
-                    <p class="text-neutral-600 mt-2">
-                        Designed a <b>unique tabletop RPG system</b> featuring a <b>5-floor dungeon, bosses, character classes, 
-                        spells, and a Snakes & Ladders-inspired movement system</b>.
-                    </p>
-                </div>
-    
-                <div class="project-card fade-up bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                    <h3 class="text-2xl font-semibold text-blue-600">🌍 Malay Traditional Food Website</h3>
-                    <p class="text-neutral-600 mt-2">
-                        Created a <b>website dedicated to Malay traditional food</b> with recipes, cultural insights, 
-                        and an interactive user experience.
-                    </p>
-                    <a href="https://github.com/SyazAwie/MalayFood" target="_blank" 
-                    class="mt-3 inline-block text-white bg-blue-600 px-4 py-2 rounded-lg hover:bg-blue-700 transition-all">
-                    View on GitHub
-                    </a>
-                </div>
-    
-                <div class="project-card fade-up bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                    <h3 class="text-2xl font-semibold text-blue-600">💻 Online Portfolio Website</h3>
-                    <p class="text-neutral-600 mt-2">
-                        Developing a <b>personal portfolio website</b> to showcase projects, skills, and experiences, 
-                        hosted on <b>GitHub Pages</b>.
-                    </p>
-                    <a href="https://github.com/SyazAwie/MyPortfolio" target="_blank" 
-                    class="mt-3 inline-block text-white bg-blue-600 px-4 py-2 rounded-lg hover:bg-blue-700 transition-all">
-                    View on GitHub
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="max-w-6xl mx-auto p-10">
-        <h2 class="text-3xl font-bold text-center mb-10 fade-right">Skills</h2>
-        <div class="grid md:grid-cols-2 gap-10">
-            
-            <!-- Programming Languages -->
-            <div>
-                <h3 class="text-xl font-semibold mb-6 flex items-center">
-                    <span class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3">
-                        <i class="fas fa-code text-lg"></i>
-                    </span>
-                    Programming Languages
-                </h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fas fa-c text-blue-500 text-xl mr-3"></i>
-                        <span>C++</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fab fa-java text-red-500 text-xl mr-3"></i>
-                        <span>Java</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fab fa-python text-blue-500 text-xl mr-3"></i>
-                        <span>Python</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fas fa-database text-orange-500 text-xl mr-3"></i>
-                        <span>SQL</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fab fa-php text-indigo-500 text-xl mr-3"></i>
-                        <span>PHP</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fab fa-js text-yellow-500 text-xl mr-3"></i>
-                        <span>JavaScript</span>
-                    </div>
-                </div>
-            </div>
-    
-            <!-- AI & Machine Learning -->
-            <div>
-                <h3 class="text-xl font-semibold mb-6 flex items-center">
-                    <span class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3">
-                        <i class="fas fa-brain text-lg"></i>
-                    </span>
-                    AI & Machine Learning
-                </h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fas fa-eye text-green-500 text-xl mr-3"></i>
-                        <span>OpenCV</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fas fa-hand-paper text-purple-500 text-xl mr-3"></i>
-                        <span>MediaPipe</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fab fa-google text-red-500 text-xl mr-3"></i>
-                        <span>TensorFlow</span>
-                    </div>
-                </div>
-            </div>
-    
-            <!-- Web Development -->
-            <div>
-                <h3 class="text-xl font-semibold mb-6 flex items-center">
-                    <span class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3">
-                        <i class="fas fa-globe text-lg"></i>
-                    </span>
-                    Web Development
-                </h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fab fa-html5 text-orange-500 text-xl mr-3"></i>
-                        <span>HTML</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fab fa-css3-alt text-blue-500 text-xl mr-3"></i>
-                        <span>CSS</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fab fa-js text-yellow-500 text-xl mr-3"></i>
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fab fa-php text-indigo-500 text-xl mr-3"></i>
-                        <span>PHP</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fas fa-database text-orange-500 text-xl mr-3"></i>
-                        <span>SQL</span>
-                    </div>
-                </div>
-            </div>
-    
-            <!-- Game Development -->
-            <div>
-                <h3 class="text-xl font-semibold mb-6 flex items-center">
-                    <span class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3">
-                        <i class="fas fa-gamepad text-lg"></i>
-                    </span>
-                    Game Development
-                </h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fab fa-unity text-gray-500 text-xl mr-3"></i>
-                        <span>Unity</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fas fa-code text-blue-500 text-xl mr-3"></i>
-                        <span>C#</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fas fa-chess text-green-500 text-xl mr-3"></i>
-                        <span>Game Mechanics</span>
-                    </div>
-                </div>
-            </div>
-    
-            <!-- Big Data & Databases -->
-            <div>
-                <h3 class="text-xl font-semibold mb-6 flex items-center">
-                    <span class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3">
-                        <i class="fas fa-database text-lg"></i>
-                    </span>
-                    Big Data & Databases
-                </h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fas fa-database text-orange-500 text-xl mr-3"></i>
-                        <span>MySQL</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fas fa-database text-blue-500 text-xl mr-3"></i>
-                        <span>SQLite</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fas fa-chart-bar text-green-500 text-xl mr-3"></i>
-                        <span>Data Processing</span>
-                    </div>
-                </div>
-            </div>
-    
-            <!-- Version Control -->
-            <div>
-                <h3 class="text-xl font-semibold mb-6 flex items-center">
-                    <span class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3">
-                        <i class="fas fa-code-branch text-lg"></i>
-                    </span>
-                    Version Control
-                </h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fab fa-git-alt text-orange-500 text-xl mr-3"></i>
-                        <span>Git</span>
-                    </div>
-                    <div class="flex items-center p-3 bg-neutral-50 rounded-lg hover:bg-neutral-200">
-                        <i class="fab fa-github text-gray-800 text-xl mr-3"></i>
-                        <span>GitHub</span>
-                    </div>
-                </div>
-            </div>
-    
-        </div>
-    </section>
-    
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 bg-white">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <h2 class="text-4xl font-bold text-neutral-800 mb-12">How Would You Like to Connect?</h2>
-            
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Email Card -->
-                <div class="p-6 bg-white border rounded-xl hover:shadow-lg transition-all">
-                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
-                        <i class="fas fa-envelope text-blue-600 text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">Email Me</h3>
-                    <p class="text-neutral-600 mb-4">For professional inquiries</p>
-                    <a href="mailto:syazwisaufi12@gmail.com" class="inline-block px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-                        syazwisaufi12@gmail.com
-                    </a>
-                </div>
-    
-                <!-- GitHub Card -->
-                <div class="p-6 bg-white border rounded-xl hover:shadow-lg transition-all">
-                    <div class="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-                        <i class="fab fa-github text-gray-800 text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">My Projects</h3>
-                    <p class="text-neutral-600 mb-4">Explore my code repositories</p>
-                    <a href="https://github.com/SyazAwie" class="inline-block px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-black">
-                        GitHub Profile
-                    </a>
-                </div>
-    
-                <!-- LinkedIn Card -->
-                <div class="p-6 bg-white border rounded-xl hover:shadow-lg transition-all">
-                    <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
-                        <i class="fab fa-linkedin-in text-blue-700 text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">Professional Network</h3>
-                    <p class="text-neutral-600 mb-4">Let's connect on LinkedIn</p>
-                    <a href="https://www.linkedin.com/in/mohammad-syazwi-bin-mohd-saufi-b00122321" 
-                       class="inline-block px-4 py-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800">
-                        LinkedIn Profile
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-8 bg-gradient-to-r from-blue-50 to-indigo-50 border-t border-gray-200">
-        <div class="max-w-6xl mx-auto px-4">
-            <!-- Social Links -->
-            <div class="flex justify-center space-x-6 mb-6">
-                <a href="https://github.com/SyazAwie" class="text-gray-600 hover:text-gray-900 transition-colors">
-                    <span class="sr-only">GitHub</span>
-                    <i class="fab fa-github text-2xl"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/mohammad-syazwi-bin-mohd-saufi-b00122321" class="text-gray-600 hover:text-blue-700 transition-colors">
-                    <span class="sr-only">LinkedIn</span>
-                    <i class="fab fa-linkedin-in text-2xl"></i>
-                </a>
-                <a href="mailto:syazwisaufi12@gmail.com" class="text-gray-600 hover:text-red-500 transition-colors">
-                    <span class="sr-only">Email</span>
-                    <i class="fas fa-envelope text-2xl"></i>
-                </a>
-            </div>
-    
-            <!-- Copyright with dynamic year -->
-            <p class="text-base text-gray-600 mb-2">
-                &copy; <span id="current-year">2025</span> <strong class="text-blue-600">SyazAwie</strong>. All rights reserved.
-            </p>
-            
-            <!-- Fun disclaimer with emoji -->
-            <p class="text-sm text-gray-500">
-                <span class="inline-block animate-bounce">🚀</span> 
-                <em>Built with passion</em> | 
-                <span class="inline-block animate-pulse">❤️</span> 
-                <em>For educational purposes</em>
-            </p>
-    
-            <!-- Back to top button -->
-            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
-                    class="mt-4 px-4 py-2 text-sm text-blue-600 hover:text-blue-800 transition-colors">
-                <i class="fas fa-arrow-up mr-1"></i> Back to Top
-            </button>
-        </div>
-    
-        <script>
-            // Auto-update year
-            document.getElementById('current-year').textContent = new Date().getFullYear();
-        </script>
-    </footer>
-
-    <script>
-        // Animation trigger on scroll
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        });
-
-        document.querySelectorAll('.fade-up, .fade-right').forEach((el) => {
-            observer.observe(el);
-        });
-    </script>
-
-</body>
-</html>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="#top"><span class="mark" aria-hidden="true">MS</span> Syazwi Saufi</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><a class="btn small" href="https://drive.google.com/file/d/1NBBiAlRaeKItFIBLJNk6Dn37fOX8ZEqx/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Resume ↗</a></nav></div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid">
+<div><p class="kicker">Mohammad Syazwi bin Mohd Saufi</p><h1 id="hero-title">Building software that <span>makes data useful.</span></h1><p class="intro">Final-year Computer Science student at Universiti Teknologi MARA (UiTM), working across software engineering, applied AI and data analytics. I turn practical problems into structured, usable digital solutions.</p><div class="actions"><a class="btn" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="btn secondary" href="https://drive.google.com/file/d/1NBBiAlRaeKItFIBLJNk6Dn37fOX8ZEqx/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">View resume ↗</a></div><p class="availability"><span class="dot" aria-hidden="true"></span> Open to graduate opportunities · Expected completion March 2027</p></div>
+<aside class="hero-panel" aria-label="Professional highlights"><p class="kicker">Profile at a glance</p><h2>Engineering mindset. Data-driven approach.</h2><p>From civil engineering to computer science, with industrial training in both disciplines.</p><div class="metrics"><div class="metric"><strong>3.39</strong><span>CGPA / 4.00</span></div><div class="metric"><strong>2</strong><span>Industrial training placements</span></div><div class="metric"><strong>0.51%</strong><span>FYP test MAPE</span></div><div class="metric"><strong>IEEE</strong><span>2026 conference presentation</span></div></div><a href="#research">Read the forecasting case study ↗</a></aside>
+</div></section>
+<section id="about" class="white"><div class="wrap"><div class="section-head"><p class="kicker">01 / About</p><h2>Technical skills grounded in real problems.</h2><p>I combine a Computer Science education with a Diploma in Civil Engineering and practical experience in digital workflows, data analysis and operational environments. My interests include building reliable applications, using machine learning where it adds value, and making technical systems easier for people to use.</p></div><div class="grid3"><article class="panel"><h3>Software engineering</h3><p>Database-backed web applications, workflow design, access control and maintainable digital tools.</p></article><article class="panel"><h3>Data &amp; analytics</h3><p>Data preparation, exploratory analysis, forecasting, dashboards and clear communication of results.</p></article><article class="panel"><h3>Applied AI</h3><p>Machine learning, document extraction and computer vision with a focus on practical use cases.</p></article></div></div></section>
+<section id="work"><div class="wrap"><div class="section-head"><p class="kicker">02 / Selected work</p><h2>Featured case studies</h2><p>Two projects that demonstrate end-to-end problem-solving across software and data.</p></div>
+<article class="panel feature"><div><p class="kicker">Industrial training · PKINK · 2026</p><h3>Digital Document Management System (DDMS)</h3><p class="summary">A digital workflow and archiving system developed during industrial training at Perbadanan Kemajuan Iktisad Negeri Kelantan (PKINK).</p><ul><li>Implemented role-based access control, multi-stage approvals and audit logging.</li><li>Built OCR and local AI-assisted document-field suggestions with mandatory human review.</li><li>Designed database structures and scan-to-archive workflows to support document traceability.</li></ul><ul class="tags" aria-label="Technologies"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Tesseract OCR</li><li>Ollama</li></ul></div><aside class="feature-aside"><p class="kicker">Focus</p><h3>From manual documents to structured workflows</h3><p>Workflow design, document processing, secure access and maintainable data structures.</p><p class="meta">Confidential organisational code, screenshots and records are not included.</p></aside></article>
+<article class="panel feature" id="research"><div><p class="kicker">Final year project · Grade A · 2025–2026</p><h3>Electricity Consumption Forecasting Using XGBoost</h3><p class="summary">A Malaysian grid-load forecasting pipeline integrating Grid System Operator load records and Open-Meteo weather data.</p><ul><li>Engineered time, lag and rolling features; tuned XGBoost using chronological validation.</li><li>Compared model performance with ARIMA and SARIMA under walk-forward validation.</li><li>Developed a Streamlit dashboard to visualise load trends and forecasts.</li></ul><ul class="tags" aria-label="Technologies"><li>Python</li><li>Pandas</li><li>XGBoost</li><li>scikit-learn</li><li>Streamlit</li></ul></div><aside class="feature-aside"><p class="kicker">Model evaluation</p><div class="stat-grid"><div class="stat"><strong>191.64</strong><span>Tuned RMSE (MW)</span></div><div class="stat"><strong>0.51%</strong><span>MAPE</span></div><div class="stat"><strong>207.98</strong><span>Baseline RMSE (MW)</span></div><div class="stat"><strong>80:20</strong><span>Chronological split</span></div></div><p>Reported project evaluation results; not a guarantee of future forecast accuracy.</p><h3 style="margin-top:1rem">Conference research</h3><p>First author, “Weather-Driven Short-Term Electricity Load Forecasting Using Tuned XGBoost: A Malaysian Case Study,” presented at the 2026 IEEE International Conference on Future Machine Learning and Data Science (FMLDS), 23 November 2026.</p><p class="meta">Conference presentation; IEEE Xplore publication status not verified.</p></aside></article>
+</div></section>
+<section id="projects" class="white"><div class="wrap"><div class="section-head"><p class="kicker">03 / Project archive</p><h2>More projects</h2><p>Selected academic, individual and team projects. Contributions are described separately from the overall project scope.</p></div><div class="grid3"><article class="project"><p class="kicker">Software engineering · Academic team project</p><h3>Final Year Project Management System</h3><p>A role-based academic workflow system supporting student proposals, supervisor allocation, examiner registration and assessment-related forms.</p><p class="role">Built Java web application features, database integration and approval workflows.</p><ul class="tags" aria-label="Technologies"><li>Java EE</li><li>Servlet / JSP</li><li>JDBC</li><li>MySQL</li></ul></article>
+<article class="project"><p class="kicker">Data &amp; AI · Project lead</p><h3>Pantun Theme Classifier</h3><p>A natural language processing project that classifies themes in traditional Malay pantun.</p><p class="role">Led the project team and contributed to the classification solution.</p><ul class="tags" aria-label="Technologies"><li>Python</li><li>NLP</li><li>Text classification</li></ul></article>
+<article class="project"><p class="kicker">Data analytics · Project lead</p><h3>E-commerce Customer Segmentation</h3><p>An exploratory data mining project that groups customers into segments to support customer understanding.</p><p class="role">Led the project and contributed to the analytical workflow.</p><ul class="tags" aria-label="Technologies"><li>Data mining</li><li>Clustering</li><li>Customer analytics</li></ul></article>
+<article class="project"><p class="kicker">Business intelligence · Project lead</p><h3>Diabetes Risk Dashboard</h3><p>An educational analytics dashboard exploring diabetes-related risk factors and visual patterns.</p><p class="role">Led the dashboard project and visualisation work.</p><ul class="tags" aria-label="Technologies"><li>Power BI</li><li>Data analysis</li><li>Visualisation</li></ul></article>
+<article class="project"><p class="kicker">Applied AI · Individual project</p><h3>Hand Gesture Recognition Calculator</h3><p>A computer vision calculator that interprets hand gestures to enter numbers and arithmetic operations.</p><p class="role">Developed the individual prototype.</p><ul class="tags" aria-label="Technologies"><li>Python</li><li>OpenCV</li><li>MediaPipe</li></ul></article>
+<article class="project"><p class="kicker">Web development · Academic project</p><h3>Malay Traditional Food Heritage</h3><p>A recipe and cultural heritage platform with submission, moderation and search functionality.</p><p class="role">Contributed to application development and database-backed features.</p><ul class="tags" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>HTML / CSS</li></ul><a class="inline-link" href="https://github.com/SyazAwie/MalayFood" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></article>
+<article class="project"><p class="kicker">IoT &amp; innovation · Team of four</p><h3>Mowdao Biomeister</h3><p>A solar-powered autonomous lawnmower and composter prototype with an IoT monitoring dashboard concept.</p><p class="role">UI designer and system developer; designed the monitoring dashboard and AI obstacle-detection concept.</p><ul class="tags" aria-label="Technologies"><li>IoT</li><li>UI design</li><li>AI concept</li></ul></article>
+<article class="project"><p class="kicker">Security · Individual project</p><h3>Cybersecurity Toolkit</h3><p>A personal learning project exploring practical cybersecurity tooling and security concepts.</p><p class="role">Developed as an individual project.</p><ul class="tags" aria-label="Technologies"><li>Cybersecurity</li><li>Security tooling</li></ul><a class="inline-link" href="https://github.com/SyazAwie/cybersec-toolkit" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></article>
+<article class="project"><p class="kicker">Software engineering · Contributor</p><h3>i-Pantas / e-Aduan</h3><p>Contributed to digital complaint and service-related application work.</p><p class="role">Project contributor.</p><ul class="tags" aria-label="Technologies"><li>Web development</li><li>Digital services</li></ul></article>
+<article class="project"><p class="kicker">Web development · Individual project</p><h3>Small-business Website Templates</h3><p>Reusable website templates designed to support small-business digital presence.</p><p class="role">Individual project.</p><ul class="tags" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></article></div></div></section>
+<section id="experience"><div class="wrap"><div class="section-head"><p class="kicker">04 / Experience</p><h2>Industrial training</h2><p>Practical experience in software development and engineering operations.</p></div><div class="timeline">
+<article class="panel experience"><div><p class="meta">Sep – Dec 2026 · Kota Bharu</p><h3>Industrial Trainee</h3><p class="meta">Digital Division · PKINK</p></div><div><ul><li>Developed document management and approval workflow features using Laravel and MySQL.</li><li>Integrated OCR and local AI document extraction, with human verification.</li><li>Supported database design, access control and audit logging.</li></ul></div></article>
+<article class="panel experience"><div><p class="meta">Mar – Jul 2023 · Kelantan</p><h3>Student Intern</h3><p class="meta">Air Kelantan Sdn. Bhd. (AKSB)</p></div><div><ul><li>Recorded and organised plant operational data for reporting.</li><li>Conducted water-quality testing according to established procedures.</li><li>Prepared technical documentation and supported routine plant operations.</li></ul></div></article>
+</div></div></section>
+<section id="skills" class="white"><div class="wrap"><div class="section-head"><p class="kicker">05 / Technical toolkit</p><h2>Skills &amp; technologies</h2><p>Tools and techniques used across academic and industrial training projects.</p></div><div class="grid3"><article class="skill-card"><h3>Software engineering</h3><ul class="tags" aria-label="Technologies"><li>PHP</li><li>Laravel</li><li>Java</li><li>Java EE</li><li>HTML / CSS</li><li>JavaScript</li><li>MySQL</li><li>Git / GitHub</li></ul></article><article class="skill-card"><h3>Data &amp; machine learning</h3><ul class="tags" aria-label="Technologies"><li>Python</li><li>Pandas</li><li>SQL</li><li>XGBoost</li><li>scikit-learn</li><li>Time-series forecasting</li><li>Feature engineering</li><li>Power BI</li><li>Weka</li><li>Streamlit</li></ul></article><article class="skill-card"><h3>Applied AI &amp; engineering</h3><ul class="tags" aria-label="Technologies"><li>Tesseract OCR</li><li>Ollama</li><li>OpenCV</li><li>MediaPipe</li><li>C++</li><li>Database design</li><li>Role-based access</li><li>Workflow design</li></ul></article></div></div></section>
+<section id="education"><div class="wrap"><div class="section-head"><p class="kicker">06 / Education &amp; achievements</p><h2>Learning, research and leadership</h2></div><div class="grid2">
+<article class="panel education"><p class="kicker">Oct 2023 – Mar 2027 (expected)</p><h3>Bachelor of Computer Science (Hons.)</h3><p>Universiti Teknologi MARA · Kuala Terengganu</p><p class="meta"><strong>CGPA 3.39 / 4.00</strong> · Dean’s Award, Semester 4 · FYP Grade A</p></article>
+<article class="panel education"><p class="kicker">Oct 2020 – Sep 2023</p><h3>Diploma in Civil Engineering</h3><p>Universiti Teknologi MARA · Pahang</p><p class="meta">Engineering fundamentals and structured problem-solving.</p></article>
+<article class="panel"><p class="kicker">Leadership · June 2026</p><h3>SULAM Hack the Future 4.0</h3><p>Led a 54-member committee delivering a computer science outreach programme for 100 secondary-school students.</p></article>
+<article class="panel"><p class="kicker">Training · 2026</p><h3>Continuous learning</h3><p>IBM Artificial Intelligence Fundamentals; IBM Fundamentals of Sustainability and Technology; MyDIGITAL Understanding Digital Transformation.</p></article>
+</div></div></section>
+<section id="contact" class="contact"><div class="wrap"><div class="section-head"><p class="kicker">07 / Get in touch</p><h2>Let’s build something useful.</h2><p>I am interested in graduate opportunities in software development, digital technology, data analytics and machine learning.</p></div><div class="actions"><a class="btn" href="mailto:syazwisaufi12@gmail.com">Email me</a><a class="btn secondary" href="https://www.linkedin.com/in/syazwi-saufi/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn secondary" href="https://github.com/SyazAwie" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="btn secondary" href="https://drive.google.com/file/d/1NBBiAlRaeKItFIBLJNk6Dn37fOX8ZEqx/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Resume ↗</a></div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Mohammad Syazwi Mohd Saufi · Portfolio</span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>
