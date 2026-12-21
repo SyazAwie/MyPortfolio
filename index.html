@@ -43,22 +43,69 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media(max-width:560px){.wrap{width:calc(100% - 2.25rem)}header{position:static}html{scroll-padding-top:1rem}.nav{display:block}.brand{margin-bottom:.9rem}nav{gap:.5rem 1rem}nav a{font-size:.78rem}.nav .btn{font-size:.78rem;min-height:36px}.hero{padding:3rem 0 2.2rem}.hero h1{font-size:clamp(3.35rem,13.3vw,4.8rem)}.hero-grid{gap:2rem}.hero-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-facts>div{padding:.7rem 0!important}.hero-facts>div:nth-child(even){padding-left:.8rem!important;border-left:1px solid var(--line)}.hero-facts>div:nth-child(3){border-left:0}.hero-facts>div:nth-child(n+3){border-top:1px solid var(--line)}.hero-facts strong{font-size:1.45rem}.hero-facts span{font-size:.72rem}.grid2,.grid3,.experience{grid-template-columns:1fr}.experience{gap:.3rem}.project{grid-template-columns:2rem minmax(0,1fr);gap:.6rem}.project .project-meta{grid-column:2}.actions .btn{flex:1 1 auto}.feature-aside{padding:.9rem}.section-head{margin-bottom:1.8rem}section{padding:3.5rem 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{header,footer,.actions,.contact,.skip,.filters,.hero-visual{display:none!important}body,section,.feature-aside{background:white!important;color:#111!important}body::before{display:none}.panel p,.project p,.skill-card p,.meta,.section-head>p:last-child,.hero .intro,.hero-facts span,.kicker,.tags li{color:#333!important}.hero h1 .line:last-child{color:#111}.wrap{width:100%}.hero{min-height:0;padding:1rem 0}.hero-grid{display:block}section{padding:1rem 0}.panel,.project,.feature{break-inside:avoid}.project[hidden]{display:grid}}
+
+/* Motion polish: all content is visible before scripts load. */
+.scroll-progress{position:fixed;inset:0 0 auto;height:2px;z-index:60;pointer-events:none;background:transparent}
+.scroll-progress span{display:block;height:100%;background:linear-gradient(90deg,#a88aff,#75d7cd);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px #a88aff66}
+nav a:not(.btn){position:relative}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-.35rem;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+nav a:not(.btn):hover::after,nav a[aria-current="location"]::after{transform:scaleX(1)}
+.motion-toggle{min-height:38px;display:inline-flex;align-items:center;gap:.45rem;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:7px;padding:.45rem .65rem;cursor:pointer;font-size:.73rem;white-space:nowrap}
+.motion-toggle[hidden]{display:none}.motion-toggle:hover{color:var(--ink);border-color:#a88aff77}
+.motion-toggle i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#77758c}
+.motion-toggle[aria-pressed="true"] i{background:var(--cyan);box-shadow:0 0 9px #75d7cd66}
+.hero-visual{isolation:isolate;perspective:1100px}
+.hero-visual::before{content:"";position:absolute;inset:-8% -7% -4%;z-index:-1;border-radius:42%;background:radial-gradient(ellipse at 45% 47%,#7455ad36,transparent 66%);pointer-events:none;transform:translate3d(var(--glow-x,0px),var(--glow-y,0px),0)}
+.hero-visual svg{transform-origin:center;filter:drop-shadow(0 18px 25px #0005)}
+.hero h1 .line{width:fit-content}
+.hero .availability .dot{position:relative}
+.hero .availability .dot::after{content:"";position:absolute;inset:-4px;border:1px solid var(--cyan);border-radius:50%;opacity:0}
+html[data-motion="on"] .hero .availability .dot::after{animation:status-ring 2.6s ease-out 2}
+@keyframes status-ring{0%{transform:scale(.65);opacity:.65}80%,100%{transform:scale(1.8);opacity:0}}
+.section-head h2{position:relative}
+.section-head .kicker{display:flex;align-items:center;gap:.7rem}
+.section-head .kicker::before{content:"";width:1.25rem;flex:none;height:1px;background:var(--accent);opacity:.8}
+.section-rule{height:1px;background:linear-gradient(90deg,var(--accent),#75d7cd55,transparent);width:min(100%,15rem);margin-top:1.15rem;transform-origin:left;opacity:.65}
+.feature-aside{transition:border-color .3s ease,box-shadow .3s ease}
+@media(hover:hover) and (pointer:fine){
+.feature-aside:hover{border-color:#a88aff66;box-shadow:0 15px 45px #0003}
+.project::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;transform:scaleY(0);transform-origin:center;background:var(--accent);transition:transform .25s}
+.project:hover::before,.project:focus-within::before{transform:scaleY(1)}
+.project>div:nth-child(2),.project-no,.project .inline-link{transition:transform .28s ease,color .28s ease}
+.project:hover>div:nth-child(2),.project:focus-within>div:nth-child(2){transform:translateX(5px)}
+.project:hover .project-no,.project:focus-within .project-no{color:var(--cyan)}
+.project .inline-link:hover{transform:translateX(3px)}
+.tags li{transition:color .22s,border-color .22s,background .22s}
+.tags li:hover{border-color:#a88aff88;color:#f1edff;background:#a88aff12}
+}
+.timeline .experience{position:relative}
+.timeline .experience::before{content:"";position:absolute;top:-1px;left:0;width:44px;height:1px;background:var(--cyan);opacity:.6}
+.contact{position:relative;overflow:hidden;isolation:isolate}
+.contact::after{content:"";position:absolute;z-index:-1;right:-7rem;top:50%;width:27rem;height:27rem;transform:translateY(-50%);border-radius:50%;border:1px solid #a88aff20;box-shadow:0 0 0 24px #a88aff0b,0 0 0 56px #a88aff08;pointer-events:none}
+.contact .actions .btn{transition:transform .2s,background .2s,border-color .2s}
+html[data-motion="off"]{scroll-behavior:auto!important}
+html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="off"] *::after{animation:none!important;transition:none!important}
+html[data-motion="off"] .btn:hover,html[data-motion="off"] .project:hover>div:nth-child(2),html[data-motion="off"] .project .inline-link:hover{transform:none}
+@media(max-width:560px){.motion-toggle{min-height:38px}.scroll-progress{height:2px}.hero-visual::before{inset:-4%}.section-head .kicker::before{width:.85rem}}
+@media(prefers-reduced-motion:reduce){.hero-visual::before{transform:none!important}.btn:hover,.project:hover>div:nth-child(2),.project .inline-link:hover{transform:none!important}}
+@media print{.scroll-progress,.motion-toggle,.section-rule{display:none!important}}
+
 </style>
 </head>
-<body id="top">
+<body id="top"><div class="scroll-progress" aria-hidden="true"><span></span></div>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap nav"><a class="brand" href="#top"><span class="mark" aria-hidden="true">MS</span> Syazwi Saufi</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><a class="btn small" href="https://drive.google.com/file/d/1NBBiAlRaeKItFIBLJNk6Dn37fOX8ZEqx/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Resume ↗</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#top"><span class="mark" aria-hidden="true">MS</span> Syazwi Saufi</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><a class="btn small" href="https://drive.google.com/file/d/1NBBiAlRaeKItFIBLJNk6Dn37fOX8ZEqx/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Resume ↗</a><button class="motion-toggle" type="button" aria-label="Enable decorative animations" aria-pressed="false" hidden><i aria-hidden="true"></i><span>Motion off</span></button></nav></div></header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid">
 <div><p class="kicker">Mohammad Syazwi bin Mohd Saufi</p><h1 id="hero-title"><span class="line">Building</span><span class="line">software.</span><span class="line">Making data useful.</span></h1><p class="intro">Final-year Computer Science student at Universiti Teknologi MARA (UiTM), working across software engineering, applied AI and data analytics. I turn practical problems into structured, usable digital solutions.</p><div class="actions"><a class="btn" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a class="btn secondary" href="https://drive.google.com/file/d/1NBBiAlRaeKItFIBLJNk6Dn37fOX8ZEqx/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">View resume ↗</a></div><p class="availability"><span class="dot" aria-hidden="true"></span> Open to graduate opportunities · Expected completion March 2027</p></div>
-<div class="hero-visual" aria-label="Illustration of software and data workflow"><svg viewBox="0 0 520 390" role="img" aria-labelledby="visual-title visual-desc" xmlns="http://www.w3.org/2000/svg"><title id="visual-title">Software and data systems</title><desc id="visual-desc">An abstract technical illustration of code, connected data nodes and a plotted signal, not an actual software screenshot.</desc><defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#a49dcc" stroke-opacity=".11"/></pattern><linearGradient id="surface" x2="1" y2="1"><stop stop-color="#211d35"/><stop offset="1" stop-color="#101722"/></linearGradient><linearGradient id="signal" x2="1" y2="0"><stop stop-color="#b79bff"/><stop offset="1" stop-color="#78d9d0"/></linearGradient></defs><rect x="1" y="1" width="518" height="388" rx="15" fill="#10111b" stroke="#ffffff22"/><rect x="1" y="1" width="518" height="388" rx="15" fill="url(#grid)"/><g class="vis-layer"><path d="M42 53H160M42 53V105M476 337H366M476 337V287" stroke="#b79bff" stroke-opacity=".5" fill="none"/><text x="42" y="40" fill="#b3aaca" font-family="monospace" font-size="10" letter-spacing="2">SYSTEM / 01</text><text x="478" y="359" text-anchor="end" fill="#8dd9d2" font-family="monospace" font-size="10" letter-spacing="2">DATA / 02</text></g><g class="vis-layer"><rect x="52" y="81" width="300" height="191" rx="9" fill="url(#surface)" stroke="#8575ac" stroke-opacity=".75"/><path d="M52 113H352" stroke="#8575ac" stroke-opacity=".45"/><circle cx="70" cy="97" r="3.5" fill="#c4a9ff"/><circle cx="82" cy="97" r="3.5" fill="#75d7cd"/><circle cx="94" cy="97" r="3.5" fill="#6d6683"/><text x="333" y="101" text-anchor="end" font-size="10" fill="#aaa3bd" font-family="monospace">workflow.py</text><g font-family="monospace" font-size="12"><text x="71" y="140" fill="#716a87">01</text><text x="100" y="140" fill="#c4a9ff">def</text><text x="131" y="140" fill="#e9e4fa">build_solution():</text><text x="71" y="165" fill="#716a87">02</text><text x="112" y="165" fill="#75d7cd">data</text><text x="147" y="165" fill="#c3c0d4">= prepare(inputs)</text><text x="71" y="190" fill="#716a87">03</text><text x="112" y="190" fill="#75d7cd">model</text><text x="153" y="190" fill="#c3c0d4">= train(data)</text><text x="71" y="215" fill="#716a87">04</text><text x="112" y="215" fill="#75d7cd">result</text><text x="161" y="215" fill="#c3c0d4">= validate(model)</text><text x="71" y="240" fill="#716a87">05</text><text x="112" y="240" fill="#c4a9ff">return</text><text x="163" y="240" fill="#e9e4fa">result</text></g></g><g class="vis-layer"><rect x="234" y="211" width="247" height="112" rx="9" fill="#101b24" stroke="#75d7cd" stroke-opacity=".7"/><text x="252" y="233" font-family="monospace" font-size="10" fill="#a2c6ca" letter-spacing="1.1">SIGNAL / CONCEPT</text><path d="M252 301H463M252 274H463M252 248H463" stroke="#75d7cd" stroke-opacity=".14"/><path class="signal-path" d="M252 293L273 285L291 289L309 263L330 272L350 256L367 280L389 249L407 260L429 242L447 253L463 240" fill="none" stroke="url(#signal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="463" cy="240" r="4" fill="#75d7cd"/></g><g class="vis-layer"><path d="M354 141H389V172H422" fill="none" stroke="#a88aff" stroke-dasharray="4 5"/><rect x="404" y="143" width="76" height="47" rx="7" fill="#211d35" stroke="#a88aff77"/><text x="442" y="171" text-anchor="middle" font-family="monospace" font-size="13" fill="#c4a9ff">API</text></g></svg><div class="visual-caption"><span>Software × Data × AI</span><span>Concept illustration</span></div></div><div class="hero-facts" aria-label="Professional highlights"><div><strong>3.39</strong><span>CGPA / 4.00</span></div><div><strong>2</strong><span>Industrial training placements</span></div><div><strong>0.51%</strong><span>FYP test MAPE</span></div><div><strong>IEEE</strong><span>2026 conference presentation</span></div></div>
+<div class="hero-visual" aria-label="Illustration of software and data workflow"><svg viewBox="0 0 520 390" role="img" aria-labelledby="visual-title visual-desc" xmlns="http://www.w3.org/2000/svg"><title id="visual-title">Software and data systems</title><desc id="visual-desc">An abstract technical illustration of code, connected data nodes and a plotted signal, not an actual software screenshot.</desc><defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#a49dcc" stroke-opacity=".11"/></pattern><linearGradient id="surface" x2="1" y2="1"><stop stop-color="#211d35"/><stop offset="1" stop-color="#101722"/></linearGradient><linearGradient id="signal" x2="1" y2="0"><stop stop-color="#b79bff"/><stop offset="1" stop-color="#78d9d0"/></linearGradient></defs><rect x="1" y="1" width="518" height="388" rx="15" fill="#10111b" stroke="#ffffff22"/><rect x="1" y="1" width="518" height="388" rx="15" fill="url(#grid)"/><g class="vis-layer"><path d="M42 53H160M42 53V105M476 337H366M476 337V287" stroke="#b79bff" stroke-opacity=".5" fill="none"/><text x="42" y="40" fill="#b3aaca" font-family="monospace" font-size="10" letter-spacing="2">SYSTEM / 01</text><text x="478" y="359" text-anchor="end" fill="#8dd9d2" font-family="monospace" font-size="10" letter-spacing="2">DATA / 02</text></g><g class="vis-layer"><rect x="52" y="81" width="300" height="191" rx="9" fill="url(#surface)" stroke="#8575ac" stroke-opacity=".75"/><path d="M52 113H352" stroke="#8575ac" stroke-opacity=".45"/><circle cx="70" cy="97" r="3.5" fill="#c4a9ff"/><circle cx="82" cy="97" r="3.5" fill="#75d7cd"/><circle cx="94" cy="97" r="3.5" fill="#6d6683"/><text x="333" y="101" text-anchor="end" font-size="10" fill="#aaa3bd" font-family="monospace">workflow.py</text><g font-family="monospace" font-size="12"><text x="71" y="140" fill="#716a87">01</text><text x="100" y="140" fill="#c4a9ff">def</text><text x="131" y="140" fill="#e9e4fa">build_solution():</text><text x="71" y="165" fill="#716a87">02</text><text x="112" y="165" fill="#75d7cd">data</text><text x="147" y="165" fill="#c3c0d4">= prepare(inputs)</text><text x="71" y="190" fill="#716a87">03</text><text x="112" y="190" fill="#75d7cd">model</text><text x="153" y="190" fill="#c3c0d4">= train(data)</text><text x="71" y="215" fill="#716a87">04</text><text x="112" y="215" fill="#75d7cd">result</text><text x="161" y="215" fill="#c3c0d4">= validate(model)</text><text x="71" y="240" fill="#716a87">05</text><text x="112" y="240" fill="#c4a9ff">return</text><text x="163" y="240" fill="#e9e4fa">result</text></g></g><g class="vis-layer"><rect x="234" y="211" width="247" height="112" rx="9" fill="#101b24" stroke="#75d7cd" stroke-opacity=".7"/><text x="252" y="233" font-family="monospace" font-size="10" fill="#a2c6ca" letter-spacing="1.1">SIGNAL / CONCEPT</text><path d="M252 301H463M252 274H463M252 248H463" stroke="#75d7cd" stroke-opacity=".14"/><path class="signal-path" d="M252 293L273 285L291 289L309 263L330 272L350 256L367 280L389 249L407 260L429 242L447 253L463 240" fill="none" stroke="url(#signal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="463" cy="240" r="4" fill="#75d7cd"/></g><g class="vis-layer"><path d="M354 141H389V172H422" fill="none" stroke="#a88aff" stroke-dasharray="4 5"/><rect x="404" y="143" width="76" height="47" rx="7" fill="#211d35" stroke="#a88aff77"/><text x="442" y="171" text-anchor="middle" font-family="monospace" font-size="13" fill="#c4a9ff">API</text></g></svg><div class="visual-caption"><span>Software × Data × AI</span><span>Concept illustration</span></div></div><div class="hero-facts" aria-label="Professional highlights"><div><strong data-count="3.39" data-decimals="2">3.39</strong><span>CGPA / 4.00</span></div><div><strong data-count="2" data-decimals="0">2</strong><span>Industrial training placements</span></div><div><strong data-count="0.51" data-decimals="2" data-suffix="%">0.51%</strong><span>FYP test MAPE</span></div><div><strong>IEEE</strong><span>2026 conference presentation</span></div></div>
 </div></section>
-<section id="about" class="white"><div class="wrap"><div class="section-head"><p class="kicker">01 / About</p><h2>Technical skills grounded in real problems.</h2><p>I combine a Computer Science education with a Diploma in Civil Engineering and practical experience in digital workflows, data analysis and operational environments. My interests include building reliable applications, using machine learning where it adds value, and making technical systems easier for people to use.</p></div><div class="grid3"><article class="panel"><h3>Software engineering</h3><p>Database-backed web applications, workflow design, access control and maintainable digital tools.</p></article><article class="panel"><h3>Data &amp; analytics</h3><p>Data preparation, exploratory analysis, forecasting, dashboards and clear communication of results.</p></article><article class="panel"><h3>Applied AI</h3><p>Machine learning, document extraction and computer vision with a focus on practical use cases.</p></article></div></div></section>
-<section id="work"><div class="wrap"><div class="section-head"><p class="kicker">02 / Selected work</p><h2>Featured case studies</h2><p>Two projects that demonstrate end-to-end problem-solving across software and data.</p></div>
-<article class="panel feature"><div><p class="kicker">Industrial training · PKINK · 2026</p><h3>Digital Document Management System (DDMS)</h3><p class="summary">A digital workflow and archiving system developed during industrial training at Perbadanan Kemajuan Iktisad Negeri Kelantan (PKINK).</p><ul><li>Implemented role-based access control, multi-stage approvals and audit logging.</li><li>Built OCR and local AI-assisted document-field suggestions with mandatory human review.</li><li>Designed database structures and scan-to-archive workflows to support document traceability.</li></ul><ul class="tags" aria-label="Technologies"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Tesseract OCR</li><li>Ollama</li></ul></div><aside class="feature-aside"><svg class="graphic" viewBox="0 0 420 174" role="img" aria-labelledby="flow-title" xmlns="http://www.w3.org/2000/svg"><title id="flow-title">Conceptual DDMS workflow: scan, extract, human review, archive</title><g fill="#191c2b" stroke="#7e6da7"><rect x="15" y="45" width="87" height="58" rx="5"/><rect x="116" y="45" width="87" height="58" rx="5"/><rect x="217" y="45" width="87" height="58" rx="5"/><rect x="318" y="45" width="87" height="58" rx="5"/></g><g fill="#d9d1ef" font-size="11" font-family="system-ui" text-anchor="middle"><text x="58" y="69">Scan</text><text x="58" y="84">document</text><text x="159" y="69">OCR + AI</text><text x="159" y="84">suggest</text><text x="260" y="69">Human</text><text x="260" y="84">review</text><text x="361" y="69">Store &amp;</text><text x="361" y="84">archive</text></g><g stroke="#75d7cd" fill="none"><path d="M102 74h14m-4-4 4 4-4 4M203 74h14m-4-4 4 4-4 4M304 74h14m-4-4 4 4-4 4"/></g><text x="15" y="23" fill="#c4a9ff" font-family="monospace" font-size="10" letter-spacing="1">DDMS / CONCEPTUAL FLOW</text><path d="M58 115v13h303v-13" stroke="#77758c" fill="none" stroke-dasharray="3 3"/><text x="210" y="151" text-anchor="middle" fill="#a9a6bc" font-size="11" font-family="system-ui">Access control · Audit trail</text></svg><p class="kicker">Focus</p><h3>From manual documents to structured workflows</h3><p>Workflow design, document processing, secure access and maintainable data structures.</p><p class="meta">Confidential organisational code, screenshots and records are not included.</p></aside></article>
-<article class="panel feature" id="research"><div><p class="kicker">Final year project · Grade A · 2025–2026</p><h3>Electricity Consumption Forecasting Using XGBoost</h3><p class="summary">A Malaysian grid-load forecasting pipeline integrating Grid System Operator load records and Open-Meteo weather data.</p><ul><li>Engineered time, lag and rolling features; tuned XGBoost using chronological validation.</li><li>Compared model performance with ARIMA and SARIMA under walk-forward validation.</li><li>Developed a Streamlit dashboard to visualise load trends and forecasts.</li></ul><ul class="tags" aria-label="Technologies"><li>Python</li><li>Pandas</li><li>XGBoost</li><li>scikit-learn</li><li>Streamlit</li></ul></div><aside class="feature-aside"><svg class="graphic" viewBox="0 0 420 174" role="img" aria-labelledby="chart-title" xmlns="http://www.w3.org/2000/svg"><title id="chart-title">Reported RMSE: baseline 207.98 megawatts and tuned XGBoost 191.64 megawatts, plotted from zero</title><text x="18" y="24" fill="#c4a9ff" font-family="monospace" font-size="10" letter-spacing="1">RMSE / MW · LOWER IS BETTER</text><g font-family="system-ui" font-size="11" fill="#ccc8db"><text x="18" y="52">Baseline</text><rect x="18" y="62" width="353" height="15" rx="2" fill="#625c79"/><text x="402" y="74" text-anchor="end">207.98</text><text x="18" y="103">Tuned XGBoost</text><rect x="18" y="113" width="325" height="15" rx="2" fill="#75d7cd"/><text x="402" y="125" text-anchor="end">191.64</text><text x="18" y="152">0</text><text x="352" y="152">220 MW</text></g><path d="M18 139H391" stroke="#ffffff25"/></svg><p class="kicker">Model evaluation</p><div class="stat-grid"><div class="stat"><strong>191.64</strong><span>Tuned RMSE (MW)</span></div><div class="stat"><strong>0.51%</strong><span>MAPE</span></div><div class="stat"><strong>207.98</strong><span>Baseline RMSE (MW)</span></div><div class="stat"><strong>80:20</strong><span>Chronological split</span></div></div><p>Reported project evaluation results; not a guarantee of future forecast accuracy.</p><h3 style="margin-top:1rem">Conference research</h3><p>First author, “Weather-Driven Short-Term Electricity Load Forecasting Using Tuned XGBoost: A Malaysian Case Study,” presented at the 2026 IEEE International Conference on Future Machine Learning and Data Science (FMLDS), 23 November 2026.</p><p class="meta">Conference presentation; IEEE Xplore publication status not verified.</p></aside></article>
+<section id="about" class="white"><div class="wrap"><div class="section-head"><p class="kicker">01 / About</p><h2>Technical skills grounded in real problems.</h2><p>I combine a Computer Science education with a Diploma in Civil Engineering and practical experience in digital workflows, data analysis and operational environments. My interests include building reliable applications, using machine learning where it adds value, and making technical systems easier for people to use.</p><div class="section-rule" aria-hidden="true"></div></div><div class="grid3"><article class="panel"><h3>Software engineering</h3><p>Database-backed web applications, workflow design, access control and maintainable digital tools.</p></article><article class="panel"><h3>Data &amp; analytics</h3><p>Data preparation, exploratory analysis, forecasting, dashboards and clear communication of results.</p></article><article class="panel"><h3>Applied AI</h3><p>Machine learning, document extraction and computer vision with a focus on practical use cases.</p></article></div></div></section>
+<section id="work"><div class="wrap"><div class="section-head"><p class="kicker">02 / Selected work</p><h2>Featured case studies</h2><p>Two projects that demonstrate end-to-end problem-solving across software and data.</p><div class="section-rule" aria-hidden="true"></div></div>
+<article class="panel feature"><div><p class="kicker">Industrial training · PKINK · 2026</p><h3>Digital Document Management System (DDMS)</h3><p class="summary">A digital workflow and archiving system developed during industrial training at Perbadanan Kemajuan Iktisad Negeri Kelantan (PKINK).</p><ul><li>Implemented role-based access control, multi-stage approvals and audit logging.</li><li>Built OCR and local AI-assisted document-field suggestions with mandatory human review.</li><li>Designed database structures and scan-to-archive workflows to support document traceability.</li></ul><ul class="tags" aria-label="Technologies"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>Tesseract OCR</li><li>Ollama</li></ul></div><aside class="feature-aside"><svg class="graphic" viewBox="0 0 420 174" role="img" aria-labelledby="flow-title" xmlns="http://www.w3.org/2000/svg"><title id="flow-title">Conceptual DDMS workflow: scan, extract, human review, archive</title><g fill="#191c2b" stroke="#7e6da7"><rect x="15" y="45" width="87" height="58" rx="5"/><rect x="116" y="45" width="87" height="58" rx="5"/><rect x="217" y="45" width="87" height="58" rx="5"/><rect x="318" y="45" width="87" height="58" rx="5"/></g><g fill="#d9d1ef" font-size="11" font-family="system-ui" text-anchor="middle"><text x="58" y="69">Scan</text><text x="58" y="84">document</text><text x="159" y="69">OCR + AI</text><text x="159" y="84">suggest</text><text x="260" y="69">Human</text><text x="260" y="84">review</text><text x="361" y="69">Store &amp;</text><text x="361" y="84">archive</text></g><g class="flow-connectors" stroke="#75d7cd" fill="none"><path d="M102 74h14m-4-4 4 4-4 4M203 74h14m-4-4 4 4-4 4M304 74h14m-4-4 4 4-4 4"/></g><text x="15" y="23" fill="#c4a9ff" font-family="monospace" font-size="10" letter-spacing="1">DDMS / CONCEPTUAL FLOW</text><path d="M58 115v13h303v-13" stroke="#77758c" fill="none" stroke-dasharray="3 3"/><text x="210" y="151" text-anchor="middle" fill="#a9a6bc" font-size="11" font-family="system-ui">Access control · Audit trail</text></svg><p class="kicker">Focus</p><h3>From manual documents to structured workflows</h3><p>Workflow design, document processing, secure access and maintainable data structures.</p><p class="meta">Confidential organisational code, screenshots and records are not included.</p></aside></article>
+<article class="panel feature" id="research"><div><p class="kicker">Final year project · Grade A · 2025–2026</p><h3>Electricity Consumption Forecasting Using XGBoost</h3><p class="summary">A Malaysian grid-load forecasting pipeline integrating Grid System Operator load records and Open-Meteo weather data.</p><ul><li>Engineered time, lag and rolling features; tuned XGBoost using chronological validation.</li><li>Compared model performance with ARIMA and SARIMA under walk-forward validation.</li><li>Developed a Streamlit dashboard to visualise load trends and forecasts.</li></ul><ul class="tags" aria-label="Technologies"><li>Python</li><li>Pandas</li><li>XGBoost</li><li>scikit-learn</li><li>Streamlit</li></ul></div><aside class="feature-aside"><svg class="graphic" viewBox="0 0 420 174" role="img" aria-labelledby="chart-title" xmlns="http://www.w3.org/2000/svg"><title id="chart-title">Reported RMSE: baseline 207.98 megawatts and tuned XGBoost 191.64 megawatts, plotted from zero</title><text x="18" y="24" fill="#c4a9ff" font-family="monospace" font-size="10" letter-spacing="1">RMSE / MW · LOWER IS BETTER</text><g font-family="system-ui" font-size="11" fill="#ccc8db"><text x="18" y="52">Baseline</text><rect class="rmse-bar" x="18" y="62" width="353" height="15" rx="2" fill="#625c79"/><text x="402" y="74" text-anchor="end">207.98</text><text x="18" y="103">Tuned XGBoost</text><rect class="rmse-bar" x="18" y="113" width="325" height="15" rx="2" fill="#75d7cd"/><text x="402" y="125" text-anchor="end">191.64</text><text x="18" y="152">0</text><text x="352" y="152">220 MW</text></g><path d="M18 139H391" stroke="#ffffff25"/></svg><p class="kicker">Model evaluation</p><div class="stat-grid"><div class="stat"><strong>191.64</strong><span>Tuned RMSE (MW)</span></div><div class="stat"><strong>0.51%</strong><span>MAPE</span></div><div class="stat"><strong>207.98</strong><span>Baseline RMSE (MW)</span></div><div class="stat"><strong>80:20</strong><span>Chronological split</span></div></div><p>Reported project evaluation results; not a guarantee of future forecast accuracy.</p><h3 style="margin-top:1rem">Conference research</h3><p>First author, “Weather-Driven Short-Term Electricity Load Forecasting Using Tuned XGBoost: A Malaysian Case Study,” presented at the 2026 IEEE International Conference on Future Machine Learning and Data Science (FMLDS), 23 November 2026.</p><p class="meta">Conference presentation; IEEE Xplore publication status not verified.</p></aside></article>
 </div></section>
-<section id="projects" class="white"><div class="wrap"><div class="section-head"><p class="kicker">03 / Project archive</p><h2>More projects</h2><p>Selected academic, individual and team projects. Contributions are described separately from the overall project scope.</p></div><div class="filters" hidden aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All work</button><button type="button" data-filter="software" aria-pressed="false">Software</button><button type="button" data-filter="data" aria-pressed="false">Data &amp; AI</button><button type="button" data-filter="other" aria-pressed="false">Other</button></div><p class="filter-status" role="status" hidden></p><div class="grid3"><article class="project" data-category="software"><span class="project-no" aria-hidden="true">01 /</span><div><p class="kicker">Software engineering · Academic team project</p><h3>Final Year Project Management System</h3><p>A role-based academic workflow system supporting student proposals, supervisor allocation, examiner registration and assessment-related forms.</p><p class="role">Built Java web application features, database integration and approval workflows.</p></div><div class="project-meta"><ul class="tags" aria-label="Technologies"><li>Java EE</li><li>Servlet / JSP</li><li>JDBC</li><li>MySQL</li></ul></div></article>
+<section id="projects" class="white"><div class="wrap"><div class="section-head"><p class="kicker">03 / Project archive</p><h2>More projects</h2><p>Selected academic, individual and team projects. Contributions are described separately from the overall project scope.</p><div class="section-rule" aria-hidden="true"></div></div><div class="filters" hidden aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All work</button><button type="button" data-filter="software" aria-pressed="false">Software</button><button type="button" data-filter="data" aria-pressed="false">Data &amp; AI</button><button type="button" data-filter="other" aria-pressed="false">Other</button></div><p class="filter-status" role="status" hidden></p><div class="grid3"><article class="project" data-category="software"><span class="project-no" aria-hidden="true">01 /</span><div><p class="kicker">Software engineering · Academic team project</p><h3>Final Year Project Management System</h3><p>A role-based academic workflow system supporting student proposals, supervisor allocation, examiner registration and assessment-related forms.</p><p class="role">Built Java web application features, database integration and approval workflows.</p></div><div class="project-meta"><ul class="tags" aria-label="Technologies"><li>Java EE</li><li>Servlet / JSP</li><li>JDBC</li><li>MySQL</li></ul></div></article>
 <article class="project" data-category="data"><span class="project-no" aria-hidden="true">02 /</span><div><p class="kicker">Data &amp; AI · Project lead</p><h3>Pantun Theme Classifier</h3><p>A natural language processing project that classifies themes in traditional Malay pantun.</p><p class="role">Led the project team and contributed to the classification solution.</p></div><div class="project-meta"><ul class="tags" aria-label="Technologies"><li>Python</li><li>NLP</li><li>Text classification</li></ul></div></article>
 <article class="project" data-category="data"><span class="project-no" aria-hidden="true">03 /</span><div><p class="kicker">Data analytics · Project lead</p><h3>E-commerce Customer Segmentation</h3><p>An exploratory data mining project that groups customers into segments to support customer understanding.</p><p class="role">Led the project and contributed to the analytical workflow.</p></div><div class="project-meta"><ul class="tags" aria-label="Technologies"><li>Data mining</li><li>Clustering</li><li>Customer analytics</li></ul></div></article>
 <article class="project" data-category="data"><span class="project-no" aria-hidden="true">04 /</span><div><p class="kicker">Business intelligence · Project lead</p><h3>Diabetes Risk Dashboard</h3><p>An educational analytics dashboard exploring diabetes-related risk factors and visual patterns.</p><p class="role">Led the dashboard project and visualisation work.</p></div><div class="project-meta"><ul class="tags" aria-label="Technologies"><li>Power BI</li><li>Data analysis</li><li>Visualisation</li></ul></div></article>
@@ -68,18 +115,18 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <article class="project" data-category="other"><span class="project-no" aria-hidden="true">08 /</span><div><p class="kicker">Security · Individual project</p><h3>Cybersecurity Toolkit</h3><p>A personal learning project exploring practical cybersecurity tooling and security concepts.</p><p class="role">Developed as an individual project.</p></div><div class="project-meta"><ul class="tags" aria-label="Technologies"><li>Cybersecurity</li><li>Security tooling</li></ul><a class="inline-link" href="https://github.com/SyazAwie/cybersec-toolkit" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div></article>
 <article class="project" data-category="software"><span class="project-no" aria-hidden="true">09 /</span><div><p class="kicker">Software engineering · Contributor</p><h3>i-Pantas / e-Aduan</h3><p>Contributed to digital complaint and service-related application work.</p><p class="role">Project contributor.</p></div><div class="project-meta"><ul class="tags" aria-label="Technologies"><li>Web development</li><li>Digital services</li></ul></div></article>
 <article class="project" data-category="software"><span class="project-no" aria-hidden="true">10 /</span><div><p class="kicker">Web development · Individual project</p><h3>Small-business Website Templates</h3><p>Reusable website templates designed to support small-business digital presence.</p><p class="role">Individual project.</p></div><div class="project-meta"><ul class="tags" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div></article></div></div></section>
-<section id="experience"><div class="wrap"><div class="section-head"><p class="kicker">04 / Experience</p><h2>Industrial training</h2><p>Practical experience in software development and engineering operations.</p></div><div class="timeline">
+<section id="experience"><div class="wrap"><div class="section-head"><p class="kicker">04 / Experience</p><h2>Industrial training</h2><p>Practical experience in software development and engineering operations.</p><div class="section-rule" aria-hidden="true"></div></div><div class="timeline">
 <article class="panel experience"><div><p class="meta">Sep – Dec 2026 · Kota Bharu</p><h3>Industrial Trainee</h3><p class="meta">Digital Division · PKINK</p></div><div><ul><li>Developed document management and approval workflow features using Laravel and MySQL.</li><li>Integrated OCR and local AI document extraction, with human verification.</li><li>Supported database design, access control and audit logging.</li></ul></div></article>
 <article class="panel experience"><div><p class="meta">Mar – Jul 2023 · Kelantan</p><h3>Student Intern</h3><p class="meta">Air Kelantan Sdn. Bhd. (AKSB)</p></div><div><ul><li>Recorded and organised plant operational data for reporting.</li><li>Conducted water-quality testing according to established procedures.</li><li>Prepared technical documentation and supported routine plant operations.</li></ul></div></article>
 </div></div></section>
-<section id="skills" class="white"><div class="wrap"><div class="section-head"><p class="kicker">05 / Technical toolkit</p><h2>Skills &amp; technologies</h2><p>Tools and techniques used across academic and industrial training projects.</p></div><div class="grid3"><article class="skill-card"><h3>Software engineering</h3><ul class="tags" aria-label="Technologies"><li>PHP</li><li>Laravel</li><li>Java</li><li>Java EE</li><li>HTML / CSS</li><li>JavaScript</li><li>MySQL</li><li>Git / GitHub</li></ul></article><article class="skill-card"><h3>Data &amp; machine learning</h3><ul class="tags" aria-label="Technologies"><li>Python</li><li>Pandas</li><li>SQL</li><li>XGBoost</li><li>scikit-learn</li><li>Time-series forecasting</li><li>Feature engineering</li><li>Power BI</li><li>Weka</li><li>Streamlit</li></ul></article><article class="skill-card"><h3>Applied AI &amp; engineering</h3><ul class="tags" aria-label="Technologies"><li>Tesseract OCR</li><li>Ollama</li><li>OpenCV</li><li>MediaPipe</li><li>C++</li><li>Database design</li><li>Role-based access</li><li>Workflow design</li></ul></article></div></div></section>
-<section id="education"><div class="wrap"><div class="section-head"><p class="kicker">06 / Education &amp; achievements</p><h2>Learning, research and leadership</h2></div><div class="grid2">
+<section id="skills" class="white"><div class="wrap"><div class="section-head"><p class="kicker">05 / Technical toolkit</p><h2>Skills &amp; technologies</h2><p>Tools and techniques used across academic and industrial training projects.</p><div class="section-rule" aria-hidden="true"></div></div><div class="grid3"><article class="skill-card"><h3>Software engineering</h3><ul class="tags" aria-label="Technologies"><li>PHP</li><li>Laravel</li><li>Java</li><li>Java EE</li><li>HTML / CSS</li><li>JavaScript</li><li>MySQL</li><li>Git / GitHub</li></ul></article><article class="skill-card"><h3>Data &amp; machine learning</h3><ul class="tags" aria-label="Technologies"><li>Python</li><li>Pandas</li><li>SQL</li><li>XGBoost</li><li>scikit-learn</li><li>Time-series forecasting</li><li>Feature engineering</li><li>Power BI</li><li>Weka</li><li>Streamlit</li></ul></article><article class="skill-card"><h3>Applied AI &amp; engineering</h3><ul class="tags" aria-label="Technologies"><li>Tesseract OCR</li><li>Ollama</li><li>OpenCV</li><li>MediaPipe</li><li>C++</li><li>Database design</li><li>Role-based access</li><li>Workflow design</li></ul></article></div></div></section>
+<section id="education"><div class="wrap"><div class="section-head"><p class="kicker">06 / Education &amp; achievements</p><h2>Learning, research and leadership</h2><div class="section-rule" aria-hidden="true"></div></div><div class="grid2">
 <article class="panel education"><p class="kicker">Oct 2023 – Mar 2027 (expected)</p><h3>Bachelor of Computer Science (Hons.)</h3><p>Universiti Teknologi MARA · Kuala Terengganu</p><p class="meta"><strong>CGPA 3.39 / 4.00</strong> · Dean’s Award, Semester 4 · FYP Grade A</p></article>
 <article class="panel education"><p class="kicker">Oct 2020 – Sep 2023</p><h3>Diploma in Civil Engineering</h3><p>Universiti Teknologi MARA · Pahang</p><p class="meta">Engineering fundamentals and structured problem-solving.</p></article>
 <article class="panel"><p class="kicker">Leadership · June 2026</p><h3>SULAM Hack the Future 4.0</h3><p>Led a 54-member committee delivering a computer science outreach programme for 100 secondary-school students.</p></article>
 <article class="panel"><p class="kicker">Training · 2026</p><h3>Continuous learning</h3><p>IBM Artificial Intelligence Fundamentals; IBM Fundamentals of Sustainability and Technology; MyDIGITAL Understanding Digital Transformation.</p></article>
 </div></div></section>
-<section id="contact" class="contact"><div class="wrap"><div class="section-head"><p class="kicker">07 / Get in touch</p><h2>Let’s build something useful.</h2><p>I am interested in graduate opportunities in software development, digital technology, data analytics and machine learning.</p></div><div class="actions"><a class="btn" href="mailto:syazwisaufi12@gmail.com">Email me</a><a class="btn secondary" href="https://www.linkedin.com/in/syazwi-saufi/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn secondary" href="https://github.com/SyazAwie" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="btn secondary" href="https://drive.google.com/file/d/1NBBiAlRaeKItFIBLJNk6Dn37fOX8ZEqx/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Resume ↗</a></div></div></section>
+<section id="contact" class="contact"><div class="wrap"><div class="section-head"><p class="kicker">07 / Get in touch</p><h2>Let’s build something useful.</h2><p>I am interested in graduate opportunities in software development, digital technology, data analytics and machine learning.</p><div class="section-rule" aria-hidden="true"></div></div><div class="actions"><a class="btn" href="mailto:syazwisaufi12@gmail.com">Email me</a><a class="btn secondary" href="https://www.linkedin.com/in/syazwi-saufi/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn secondary" href="https://github.com/SyazAwie" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="btn secondary" href="https://drive.google.com/file/d/1NBBiAlRaeKItFIBLJNk6Dn37fOX8ZEqx/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Resume ↗</a></div></div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Mohammad Syazwi Mohd Saufi · Portfolio</span><a href="#top">Back to top ↑</a></div></footer>
 
@@ -88,46 +135,149 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <script src="https://unpkg.com/lenis@1.3.32/dist/lenis.min.js" defer></script>
 <script>
 window.addEventListener('DOMContentLoaded',function(){
+  'use strict';
+  const root=document.documentElement;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fine=window.matchMedia('(hover: hover) and (pointer: fine)');
   const filters=document.querySelector('.filters');
   const status=document.querySelector('.filter-status');
   const projects=Array.from(document.querySelectorAll('.project'));
+  const toggle=document.querySelector('.motion-toggle');
+  const progress=document.querySelector('.scroll-progress span');
+  const navLinks=Array.from(document.querySelectorAll('nav a[href^="#"]'));
+  const navSections=navLinks.map(function(link){return {link:link,el:document.getElementById(link.hash.slice(1))}}).filter(function(item){return item.el});
+  const heroVisual=document.querySelector('.hero-visual');
+  const heroSvg=heroVisual&&heroVisual.querySelector('svg');
+  const gsap=window.gsap, ST=window.ScrollTrigger;
+  let ctx=null,lenis=null,tick=null,moveCleanup=null,filterTween=null,enabled=false,frame=0,playedIntro=false;
+  let userDisabled=false;
+  try{userDisabled=localStorage.getItem('portfolio-motion')==='off'}catch(e){}
+  if(gsap&&ST)gsap.registerPlugin(ST);
+  function readProgress(){
+    frame=0;
+    const max=Math.max(1,root.scrollHeight-window.innerHeight);
+    const y=Math.max(0,window.scrollY);
+    if(progress)progress.style.transform='scaleX('+Math.min(1,y/max)+')';
+    const offset=(document.querySelector('header').getBoundingClientRect().height||0)+80;
+    let current=null;
+    navSections.forEach(function(item){if(item.el.getBoundingClientRect().top<=offset)current=item.link});
+    if(y>=max-4&&navSections.length)current=navSections[navSections.length-1].link;
+    navLinks.forEach(function(link){if(link===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
+  }
+  function scheduleProgress(){if(!frame)frame=requestAnimationFrame(readProgress)}
+  window.addEventListener('scroll',scheduleProgress,{passive:true});
+  window.addEventListener('resize',scheduleProgress,{passive:true});
+  scheduleProgress();
+  function stopMotion(){
+    if(filterTween){filterTween.kill();filterTween=null;if(gsap)gsap.set(projects,{clearProps:'opacity,transform'})}
+    if(moveCleanup){moveCleanup();moveCleanup=null}
+    if(tick&&gsap){gsap.ticker.remove(tick);tick=null}
+    if(lenis){lenis.destroy();lenis=null}
+    if(ctx){ctx.revert();ctx=null}
+    if(heroVisual){heroVisual.style.removeProperty('--glow-x');heroVisual.style.removeProperty('--glow-y')}
+    document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=Number(el.dataset.count).toFixed(Number(el.dataset.decimals||0))+(el.dataset.suffix||'')});
+    if(ST)ST.refresh();
+  }
+  function startMotion(){
+    if(!gsap)return;
+    ctx=gsap.context(function(){
+      const intro=gsap.timeline({defaults:{ease:'power3.out'}});
+      if(!playedIntro&&window.scrollY<120&&!location.hash){
+        playedIntro=true;
+        intro.from('.hero .kicker',{y:10,opacity:0,duration:.5})
+        .from('.hero h1 .line',{y:32,opacity:0,clipPath:'inset(100% 0 0 0)',duration:.85,stagger:.12,clearProps:'opacity,transform,clipPath'},'-=.3')
+        .from('.hero .intro,.hero .actions,.hero .availability',{opacity:0,y:15,duration:.55,stagger:.11,clearProps:'opacity,transform'},'-=.4')
+        .from('.hero-visual .vis-layer',{opacity:0,x:16,y:14,scale:.98,stagger:.14,duration:.75,clearProps:'opacity,transform'},0.25);
+        const signal=document.querySelector('.signal-path');
+        if(signal){
+          const length=signal.getTotalLength();
+          intro.fromTo(signal,{strokeDasharray:length,strokeDashoffset:length},{strokeDashoffset:0,duration:1.25,ease:'power2.inOut',clearProps:'strokeDasharray,strokeDashoffset'},.65);
+        }
+      }
+      function reveal(el,vars,trigger){
+        if(!ST||!el)return;
+        gsap.from(el,Object.assign({duration:.7,ease:'power3.out',immediateRender:false,scrollTrigger:{trigger:trigger||el,start:'top 89%',once:true}},vars));
+      }
+      if(ST){
+        document.querySelectorAll('.section-head').forEach(function(head){
+          const title=head.querySelector('h2'),kick=head.querySelector('.kicker'),rule=head.querySelector('.section-rule');
+          const t=gsap.timeline({scrollTrigger:{trigger:head,start:'top 88%',once:true},defaults:{ease:'power3.out'}});
+          if(kick)t.from(kick,{opacity:0,x:-14,duration:.4,immediateRender:false,clearProps:'opacity,transform'});
+          if(title)t.from(title,{clipPath:'inset(100% 0 0 0)',y:17,opacity:0,duration:.72,immediateRender:false,clearProps:'opacity,transform,clipPath'},'-=.22');
+          if(rule)t.from(rule,{scaleX:0,duration:.72,immediateRender:false,clearProps:'transform'},'-=.45');
+        });
+        document.querySelectorAll('.feature').forEach(function(feature){
+          reveal(feature.firstElementChild,{opacity:0,y:20,clearProps:'opacity,transform'},feature);
+          reveal(feature.querySelector('.feature-aside'),{opacity:0,scale:.97,y:12,delay:.14,clearProps:'opacity,transform'},feature);
+        });
+        document.querySelectorAll('#about .panel,.experience,.skill-card,#education .panel').forEach(function(el){
+          reveal(el,{opacity:0,y:17,clearProps:'opacity,transform'});
+        });
+        projects.forEach(function(el){
+          reveal(el.querySelector('.project-no'),{opacity:0,x:-9,duration:.45,clearProps:'opacity,transform'},el);
+          reveal(el.children[1],{opacity:0,y:12,duration:.58,clearProps:'opacity,transform'},el);
+        });
+        const facts=document.querySelector('.hero-facts');
+        if(facts){
+          const items=Array.from(facts.querySelectorAll('[data-count]'));
+          ST.create({trigger:facts,start:'top 95%',once:true,onEnter:function(){
+            items.forEach(function(el){
+              const value=Number(el.dataset.count),decimals=Number(el.dataset.decimals||0),suffix=el.dataset.suffix||'',counter={n:0};
+              gsap.to(counter,{n:value,duration:1.05,ease:'power2.out',onUpdate:function(){el.textContent=counter.n.toFixed(decimals)+suffix},onComplete:function(){el.textContent=value.toFixed(decimals)+suffix}});
+            });
+          }});
+        }
+        const bars=document.querySelectorAll('.rmse-bar');
+        if(bars.length)reveal(bars,{scaleX:0,transformOrigin:'left center',duration:.95,stagger:.13,clearProps:'transform'},document.querySelector('#research'));
+        const flow=document.querySelector('.flow-connectors path');
+        if(flow){
+          const length=flow.getTotalLength();
+          reveal(flow,{strokeDasharray:length,strokeDashoffset:length,duration:.9,clearProps:'strokeDasharray,strokeDashoffset'},flow.closest('.feature'));
+        }
+        reveal(document.querySelectorAll('#contact .actions .btn'),{y:12,opacity:0,stagger:.07,clearProps:'opacity,transform'},document.querySelector('#contact'));
+        if(fine.matches&&heroSvg){
+          gsap.to(heroSvg,{y:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8},overwrite:'auto'});
+        }
+      }
+    },document.body);
+    if(fine.matches&&heroVisual&&heroSvg){
+      const layers=Array.from(heroSvg.querySelectorAll('.vis-layer'));
+      const xSet=layers.map(function(el){return gsap.quickTo(el,'x',{duration:.6,ease:'power3.out'})});
+      const ySet=layers.map(function(el){return gsap.quickTo(el,'y',{duration:.6,ease:'power3.out'})});
+      function move(e){const r=heroVisual.getBoundingClientRect(),x=(e.clientX-r.left)/Math.max(r.width,1)-.5,y=(e.clientY-r.top)/Math.max(r.height,1)-.5;layers.forEach(function(el,i){xSet[i](x*(5+i*3));ySet[i](y*(5+i*3))});heroVisual.style.setProperty('--glow-x',x*12+'px');heroVisual.style.setProperty('--glow-y',y*12+'px')}
+      function leave(){xSet.forEach(function(set){set(0)});ySet.forEach(function(set){set(0)});heroVisual.style.removeProperty('--glow-x');heroVisual.style.removeProperty('--glow-y')}
+      heroVisual.addEventListener('pointermove',move,{passive:true});heroVisual.addEventListener('pointerleave',leave);
+      moveCleanup=function(){heroVisual.removeEventListener('pointermove',move);heroVisual.removeEventListener('pointerleave',leave);gsap.killTweensOf(layers);gsap.set(layers,{clearProps:'transform'})};
+    }
+    if(ST&&window.Lenis&&fine.matches){
+      try{lenis=new window.Lenis({autoRaf:false,duration:1.02,smoothWheel:true,anchors:{offset:-90},stopInertiaOnNavigate:true});lenis.on('scroll',ST.update);tick=function(time){if(lenis)lenis.raf(time*1000)};gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0)}catch(e){if(lenis)lenis.destroy();lenis=null;tick=null}
+    }
+    if(ST)ST.refresh();
+  }
+  function applyMotion(){
+    const next=!!gsap&&!userDisabled&&!reduced.matches;
+    if(next!==enabled){stopMotion();enabled=next;root.dataset.motion=enabled?'on':'off';if(enabled)startMotion()}
+    else root.dataset.motion=enabled?'on':'off';
+    if(toggle){toggle.setAttribute('aria-pressed',String(enabled));toggle.querySelector('span').textContent=enabled?'Motion on':'Motion off';toggle.title=reduced.matches?'Disabled by your system motion preference':enabled?'Turn off decorative motion':'Turn on decorative motion';toggle.disabled=reduced.matches}
+  }
+  if(toggle&&gsap){toggle.hidden=false;toggle.addEventListener('click',function(){userDisabled=enabled;try{localStorage.setItem('portfolio-motion',userDisabled?'off':'on')}catch(e){}applyMotion()})}
   if(filters&&status){
-    filters.hidden=false;status.hidden=false;
-    status.textContent=projects.length+' projects';
+    filters.hidden=false;status.hidden=false;status.textContent=projects.length+' projects';
     filters.addEventListener('click',function(event){
       const button=event.target.closest('button[data-filter]');if(!button)return;
       const chosen=button.dataset.filter;
+      if(filterTween){filterTween.kill();filterTween=null;gsap.set(projects,{clearProps:'opacity,transform'})}
       filters.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b===button))});
-      let visible=0;
-      projects.forEach(function(project){project.hidden=chosen!=='all'&&project.dataset.category!==chosen;if(!project.hidden)visible++});
-      status.textContent=visible+' '+(visible===1?'project':'projects');
-      if(window.ScrollTrigger)window.ScrollTrigger.refresh();
-      if(window.gsap&&!reduced.matches)window.gsap.fromTo(projects.filter(function(p){return !p.hidden}),{opacity:.45,y:8},{opacity:1,y:0,duration:.28,stagger:.035,overwrite:true,clearProps:'opacity,transform'});
+      const visible=projects.filter(function(project){project.hidden=chosen!=='all'&&project.dataset.category!==chosen;return !project.hidden});
+      status.textContent=visible.length+' '+(visible.length===1?'project':'projects');
+      if(ST)ST.refresh();
+      if(enabled&&visible.length)filterTween=gsap.fromTo(visible,{opacity:.55,y:7},{opacity:1,y:0,duration:.32,stagger:.045,ease:'power2.out',overwrite:true,clearProps:'opacity,transform',onComplete:function(){filterTween=null}});
+      scheduleProgress();
     });
   }
-  if(reduced.matches||!window.gsap)return;
-  const gsap=window.gsap;
-  gsap.from('.hero .kicker,.hero h1 .line,.hero .intro,.hero .actions,.hero .availability',{opacity:0,y:22,stagger:.075,duration:.75,ease:'power3.out',clearProps:'opacity,transform'});
-  gsap.from('.hero-visual .vis-layer',{opacity:0,y:14,stagger:.13,duration:.85,delay:.12,ease:'power2.out',clearProps:'opacity,transform'});
-  const signal=document.querySelector('.signal-path');
-  if(signal){const length=signal.getTotalLength();gsap.fromTo(signal,{strokeDasharray:length,strokeDashoffset:length},{strokeDashoffset:0,duration:1.15,delay:.45,ease:'power2.inOut',clearProps:'strokeDasharray,strokeDashoffset'})}
-  gsap.from('.hero-facts>div',{opacity:0,y:10,duration:.5,delay:.45,stagger:.08,clearProps:'opacity,transform'});
-  if(!window.ScrollTrigger)return;
-  const ST=window.ScrollTrigger;gsap.registerPlugin(ST);
-  document.querySelectorAll('main section:not(.hero)').forEach(function(section){
-    const elements=section.querySelectorAll('.section-head,.feature,.experience,.skill-card');
-    elements.forEach(function(el){
-      gsap.from(el,{opacity:0,y:28,duration:.68,ease:'power2.out',clearProps:'opacity,transform',scrollTrigger:{trigger:el,start:'top 94%',once:true}});
-    });
-  });
-  if(window.Lenis&&window.matchMedia('(pointer: fine)').matches){
-    const lenis=new window.Lenis({autoRaf:false,duration:1.05,smoothWheel:true,anchors:{offset:-90}});
-    lenis.on('scroll',ST.update);
-    const tick=function(time){lenis.raf(time*1000)};gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    reduced.addEventListener('change',function(e){if(e.matches){gsap.ticker.remove(tick);lenis.destroy();ST.getAll().forEach(function(t){t.kill(true)});gsap.set('main section .section-head,main section .feature,main section .experience,main section .skill-card',{clearProps:'opacity,transform'})}},{once:true});
-  }
+  reduced.addEventListener('change',applyMotion);
+  fine.addEventListener('change',function(){if(enabled){stopMotion();startMotion()}});
+  applyMotion();
 });
 </script>
 </body></html>
